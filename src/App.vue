@@ -227,6 +227,7 @@ export default {
         this.sortProducts(this.selectedCategory, this.skipProducts(this.currentPage));
       }
     },
+
     skipProducts(page) {
       return (page - 1) * this.productsPerPage;
     }
@@ -286,19 +287,26 @@ export default {
 </script>
 
 <template>
-  <div class="app-container">
-    <div class="navbar-container">
-      <div class="input-container">
-        <input type="text" v-model="searchQuery" placeholder="Search for a product...">
+  <div
+    class="app-container !p-[32px] md:!pb-[15px] md:!pr-[170px] md:!pl-[170px] md:!pt-0 md:!pb-0 md:absolute md:top-0 md:left-0 md:right-0">
+    <div class="navbar-container block pl-0 pr-0 !pt-[10px] !pb-[10px] md:!flex md:!pt-[10px] md:!pb-[10px]">
+      <div class="input-container w-full">
+        <input type="text"
+          class="w-full md:!w-[300px] !p-[10px] md:!border-0 md:!rounded-[4px] !shadow-[0_0_4px_0_rgba(128,128,128,0.8)] leading-normal"
+          v-model="searchQuery" placeholder="Search for a product...">
       </div>
 
     </div>
-    <div class="filter-sort-container hidden-desktop">
-      <div class="filter-container">
-        <span class="filter-button" @click="showFilterSidebar = true"
-          :class="{ 'active-filter': this.selectedCategory }" v-if="!showFilterSidebar && !showMobileSortPopup">
-          <svg aria-hidden="true" focusable="false" role="presentation" class="filter-icon"
-            :class="{ 'active-filter-icon': !this.selectedCategory }" viewBox="0 0 64 64">
+    <div class="filter-sort-container hidden-desktop flex flex-row !pt-[10px] !pb-[10px] md:!hidden">
+      <div class="filter-container flex w-1/2">
+        <span
+          class="filter-button text-left flex justify-start items-center w-full h-[44px] bg-white border border-[#494949] text-[16px] tracking-normal justify-between !pl-[10px]"
+          @click="showFilterSidebar = true"
+          :class="{ 'active-filter !bg-[#494949] !text-white': this.selectedCategory }"
+          v-if="!showFilterSidebar && !showMobileSortPopup">
+          <svg aria-hidden="true" focusable="false" role="presentation"
+            class="filter-icon active-filter-icon !ml-[18px] !mr-[10px] !stroke-[2px] fill-[#494949] stroke-white w-[20px]"
+            :class="{ '!fill-white !stroke-[#494949]': !this.selectedCategory }" viewBox="0 0 64 64">
             <title>icon-filter</title>
             <path
               d="M48 42h10m-10 0a5 5 0 1 1-5-5 5 5 0 0 1 5 5ZM7 42h31M16 22H6m10 0a5 5 0 1 1 5 5 5 5 0 0 1-5-5Zm41 0H26">
@@ -307,25 +315,33 @@ export default {
           Filter
         </span>
       </div>
-      <div class="sort-container hidden-desktop">
-        <div class="sort-button" @click="showMobileSortPopup = true" v-if="!showFilterSidebar && !showMobileSortPopup">
-          <span class="sort-label-desktop">{{ sortLabel }}</span>
-          <span class="sort-label-mobile">Sort By</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="25px" height="20px" viewBox="0 0 28 24" class="sort-icon">
+      <div class="sort-container hidden-desktop relative !ml-[15px] flex justify-between w-1/2 md:!hidden">
+        <div
+          class="sort-button flex items-center w-full h-[44px] bg-white border border-[#494949] text-[16px] tracking-normal justify-between !pl-[10px]"
+          @click="showMobileSortPopup = true" v-if="!showFilterSidebar && !showMobileSortPopup">
+          <span class="sort-label-desktop hidden md:!inline">{{ sortLabel }}</span>
+          <span class="sort-label-mobile inline text-[#494949]">Sort By</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="25px" height="20px" viewBox="0 0 28 24">
             <g>
               <path fill="none" d="M0 0h24v24H0z" />
               <path d="M12 15l-4.243-4.243 1.415-1.414L12 12.172l2.828-2.829 1.415 1.414z" fill="#494949" />
             </g>
           </svg>
         </div>
-        <div v-if="showMobileSortPopup" class="mobile-sort-popup-overlay" @click="showMobileSortPopup = false">
-          <div class="mobile-sort-popup">
-            <div class="mobile-sort-title">Sort By</div>
-            <ul class="mobile-sort-list">
+        <div v-if="showMobileSortPopup"
+          class="mobile-sort-popup-overlay fixed inset-0 bg-[#0006] flex items-end justify-center"
+          @click="showMobileSortPopup = false">
+          <div
+            class="mobile-sort-popup bg-white w-full h-auto rounded-t-[8px] shadow-[0_-2px_16px_#00000001a] flex flex-col items-center border-l-[3px] border-b-[3px] border-r-[3px] border-[#dddddd]"
+            @click.stop>
+            <div
+              class="mobile-sort-title h-[64px] !px-[24px] !py-[10px] w-full text-center uppercase tracking-[0.3em] text-[12.5px] font-normal leading-[44px] border-b border-b-[#dddddd]">
+              Sort By</div>
+            <ul class="mobile-sort-list flex flex-col w-full list-none justify-between text-center">
               <li v-for="option in sortOptions" :key="option.value"
-                :class="{ 'selected-sort-option': selectedOptions === option.value }"
+                :class="{ 'selected-sort-option !py-[10px] !px-0 text-[#fff] bg-[#494949] text-[13px] !mb-[0.25em]': selectedOptions === option.value }"
                 @click="selectedOptions = option.value; showMobileSortPopup = false; onSortChange()"
-                class="mobile-sort-item-name">
+                class="mobile-sort-item-name !py-[10px] !px-0 !mb-[0.25em]">
                 {{ option.label }}
               </li>
             </ul>
@@ -333,27 +349,36 @@ export default {
         </div>
       </div>
     </div>
-    <div v-if="this.totalProducts > 0" class="total-products hidden-desktop">
+    <div v-if="this.totalProducts > 0"
+      class="total-products block text-center !pt-[5px] pl-0 pr-0 !pb-[5px] hidden-desktop md:!hidden">
       <span>{{ this.totalProducts > 1 ? this.totalProducts + ' products' : this.totalProducts + ' product'
       }}</span>
     </div>
-    <div v-if="showFilterSidebar" class="sidebar-overlay hidden-desktop" @click="showFilterSidebar = false">
+    <div v-if="showFilterSidebar"
+      class="sidebar-overlay inline fixed top-0 left-0 w-full h-full bg-[#0000004d] hidden-desktop md:!hidden"
+      @click="showFilterSidebar = false">
     </div>
-    <div class="filter-sidebar hidden-desktop" :class="{ open: showFilterSidebar }">
-      <div class="sidebar-header">
+    <div
+      class="filter-sidebar block fixed left-[-620px] top-0 w-[80%] h-full bg-white !p-[24px_16px_16px_16px] !shadow-[2px_0px_8px_rgba(0,0,0,0.15)] !transition-[left] !transition-normal !ease-[cubic-bezier(0.4,0,0.2,1)] !duration-[0.3s] !delay-[0s] overflow-y-auto z-1 hidden-desktop md:!hidden"
+      :class="{ open: showFilterSidebar }">
+      <div class="sidebar-header flex justify-between items-center !mb-[16px] !font-bold !text-[1.2em]">
         <span>Filter</span>
-        <button v-if="selectedCategory" @click="resetFilters" :class="{ 'isReset': selectedCategory }"
+        <button v-if="selectedCategory" @click="resetFilters"
+          :class="{ 'isReset block !font-bold bg-transparent border-0 text-[.8em] cursor-pointer w-full text-left text-[#494949] capitalize !pl-[160px]': selectedCategory }"
           style="margin: 10px 0 10px 0;">
           Reset
         </button>
-        <button class="close-button" @click="showFilterSidebar = false">&times;</button>
+        <button class="close-button st-bg-white !border-0" @click="showFilterSidebar = false">&times;</button>
       </div>
-      <div class="sidebar-content">
-        <div class="filter-item" @click="getCategoriesList">
-          <span id="category">CATEGORY</span>
+      <div class="sidebar-content border-b border-b-[#494949]">
+        <div
+          class="filter-item w-full flex justify-between items-end text-[0.8em] tracking-[0.3em] !pb-[10px] cursor-pointer !pt-[8px]"
+          @click="getCategoriesList">
+          <span id="category"
+            class="bg-transparent border-0 text-[1.1em] cursor-pointer tracking-[0.3em] !w-full text-left">CATEGORY</span>
           <span class="svg-drop-down-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="14px" height="20px" viewBox="0 0 28 16" fill="none"
-              :class="{ 'rotated': showCategories }">
+              :class="{ 'rotated rotate-180': showCategories }">
               <path fill-rule="evenodd" clip-rule="evenodd" stroke="#000" stroke-width="2"
                 d="M12.7071 14.7071C12.3166 15.0976 11.6834 15.0976 11.2929 14.7071L6.29289 9.70711C5.90237 9.31658 5.90237 8.68342 6.29289 8.29289C6.68342 7.90237 7.31658 7.90237 7.70711 8.29289L12 12.5858L16.2929 8.29289C16.6834 7.90237 17.3166 7.90237 17.7071 8.29289C18.0976 8.68342 18.0976 9.31658 17.7071 9.70711L12.7071 14.7071Z"
                 fill="none" />
@@ -362,14 +387,17 @@ export default {
         </div>
 
         <ul v-if="showCategories" class="category-list">
-          <li v-for="cat in categories" :key="cat" class="filter-list-items">
-            <label class="filter-label">
-              <input type="radio" class="input-checkbox" v-model="selectedCategory" @change="onCategoryChange"
-                :value="cat" />
-              <span class="checkmark">
-                <span class="checkmark-inner"></span>
+          <li v-for="cat in categories" :key="cat"
+            class="filter-list-items flex list-none cursor-pointer !text-[1.1em] leading-[1.4] !mb-[10px] !items-center md:hover:underline">
+            <label class="filter-label flex items-center w-full cursor-pointer">
+              <input type="radio" class="input-checkbox absolute opacity-0 h-0 w-0" v-model="selectedCategory"
+                @change="onCategoryChange" :value="cat" />
+              <span class="checkmark !border h-[16px] w-[16px] p-[2px] box-border inline-block absolute">
+                <span
+                  class="checkmark-inner relative inline-block w-[10px] h-[10px] bg-white !mb-[5px] !mr-[2px] !ml-[2px]"></span>
               </span>
-              <span class="filter-name" :class="{ 'filter-name-selected': selectedCategory === cat }">{{ cat }}
+              <span class="filter-name capitalize !pl-[30px]"
+                :class="{ 'filter-name-selected !font-bold': selectedCategory === cat }">{{ cat }}
                 ({{ categoryCounts[cat] }})</span>
             </label>
           </li>
@@ -377,46 +405,52 @@ export default {
       </div>
     </div>
 
-    <div v-if="products && products.length > 0" class="main-content">
-      <div class="left-content mobile-hidden">
-        <ul class="filter-list">
-          <div class="filter-item" style="border-top: none;" @click="getCategoriesList">
-            <span id="category">CATEGORY</span>
+    <div v-if="products && products.length > 0" class="mt-0 pl-0 md:!mt-[50px] md:!flex md:!leading-[normal]">
+      <div class="hidden md:!block md:!w-auto">
+        <ul class="list-none !pb-[10px] border-b border-black">
+          <div
+            class="filter-item flex justify-between items-end md:!w-[280px] text-[0.8em] tracking-[0.3em] !pb-[10px] cursor-pointer !pt-[8px]"
+            style="border-top: none;" @click="getCategoriesList">
+            <span id="category"
+              class="bg-transparent border-0 text-[1.1em] cursor-pointer tracking-[0.3em] !w-full text-left">CATEGORY</span>
             <button v-show="this.selectedCategory" @click.stop="resetFilters"
-              :class="{ 'isReset': this.selectedCategory }">Reset</button>
-            <span class="svg-drop-down-icon">
+              :class="{ 'isReset block font-bold !bg-transparent border-0 text-[0.8em] cursor-pointer !w-full text-left text-[#494949] capitalize !pl-[160px] md:!pl-[20px] md:!text-[1.1em] font-mundo tracking-normal': this.selectedCategory }">Reset</button>
+            <span>
               <svg xmlns="http://www.w3.org/2000/svg" width="14px" height="20px" viewBox="0 0 28 16" fill="none"
-                :class="{ 'rotated': showCategories }">
+                :class="{ 'transform rotate-180': showCategories }">
                 <path fill-rule="evenodd" clip-rule="evenodd" stroke="#000" stroke-width="2"
                   d="M12.7071 14.7071C12.3166 15.0976 11.6834 15.0976 11.2929 14.7071L6.29289 9.70711C5.90237 9.31658 5.90237 8.68342 6.29289 8.29289C6.68342 7.90237 7.31658 7.90237 7.70711 8.29289L12 12.5858L16.2929 8.29289C16.6834 7.90237 17.3166 7.90237 17.7071 8.29289C18.0976 8.68342 18.0976 9.31658 17.7071 9.70711L12.7071 14.7071Z"
                   fill="none" />
               </svg>
             </span>
           </div>
-          <ul v-if="showCategories" class="category-list">
-            <li v-for="cat in categories" :key="cat" class="filter-list-items">
-              <label class="filter-label">
-                <input type="radio" class="input-checkbox" v-model="selectedCategory" @change="onCategoryChange"
-                  :value="cat" />
-                <span class="checkmark">
-                  <span class="checkmark-inner"></span>
+          <ul v-if="showCategories">
+            <li v-for="cat in categories" :key="cat"
+              class="filter-list-items flex !list-none cursor-pointer !text-[1.1em] leading-[1.4] !mb-[10px] !items-center">
+              <label class="flex items-center w-full cursor-pointer">
+                <input type="radio" class="absolute opacity-0 cursor-pointer h-0 w-0" v-model="selectedCategory"
+                  @change="onCategoryChange" :value="cat" />
+                <span class="checkmark !border h-[16px] w-[16px] p-[2px] box-border inline-block absolute">
+                  <span
+                    class="checkmark-inner relative inline-block w-[10px] h-[10px] bg-white !mb-[5px] !mr-[2px] !ml-[2px]"></span>
                 </span>
-                <span class="filter-name" :class="{ 'filter-name-selected': selectedCategory === cat }">{{ cat
+                <span class="capitalize !pl-[30px]" :class="{ '!font-bold': selectedCategory === cat }">{{ cat
                   }} ({{ categoryCounts[cat] }})</span>
               </label>
             </li>
           </ul>
         </ul>
       </div>
-      <div class="right-content">
-
-        <div class="top-right-container mobile-hidden">
-          <span v-if="searchQuery" class="products-count">
+      <div class="right-content pl-0 md:!pl-[20px] md:!w-full">
+        <div class="top-right-container mobile-hidden hidden md:!flex md:!justify-between md:!w-full md:!items-end">
+          <span v-if="searchQuery" class="products-count md:!pb-[10px]">
             Showing {{ totalProducts }} {{ totalProducts === 1 ? 'result' : 'results' }} for "{{ searchQuery }}"
           </span>
-          <span v-else class="products-count">{{ this.totalProducts }} products</span>
-          <div class="sort-by-container">
-            <select id="sort-by" @change="onSortChange" v-model="selectedOptions">
+          <span v-else class="products-count md:!pb-[10px]">{{ this.totalProducts }} products</span>
+          <div class="sort-by-container md:!bg-white">
+            <select id="sort-by"
+              class="bg-white !p-[10px] !border !border-black !rounded-none h-full w-full cursor-pointer"
+              @change="onSortChange" v-model="selectedOptions">
               <option value="default">Featured</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
@@ -426,23 +460,31 @@ export default {
           </div>
         </div>
         <ProductCard :products="products" />
-        <div class="pagination" v-if="this.totalProducts > this.productsPerPage">
+        <div class="pagination flex justify-center cursor-pointer flex-wrap !pt-[30px]"
+          v-if="this.totalProducts > this.productsPerPage">
           <div v-show="this.totalProducts > this.productsPerPage" v-for="page in pageCount" :key="page"
-            class="page-item" @click="changePage(page)" :class="['page-item', { 'active-page': currentPage === page }]">
+            class="page-item !pl-[10px] !pr-[10px] md:!pt-[8px] md:!pb-[8px] md:!pl-[12px] md:!pr-[12px]"
+            @click="changePage(page)"
+            :class="['page-item md:!pt-[8px] md:!pb-[8px] md:!pl-[12px] md:!pr-[12px]', { 'active-page md:opacity-30': currentPage === page }]">
             {{ page }}
           </div>
         </div>
       </div>
     </div>
-    <div v-else class="loading-container">
-      <img src="../download_1.png" alt="No results found image" class="loading-image">
-      <div class="loading-message">{{ `No products found for "${searchQuery}"` }}</div>
+    <div v-else class="loading-container flex flex-col items-center justify-center !pt-[10px] md:!pt-0">
+      <img src="../download_1.png" alt="No results found image"
+        class="loading-image pt-[200px] h-[300px] md:!pt-0 md:!h-[225px]">
+      <div class="loading-message !pt-[20px] !font-bold !text-center">{{ `No products found for "${searchQuery}"` }}
+      </div>
     </div>
 
-    <div class="scroll-to-top" v-show="isVisible">
-      <button class="scroll-to-top-btn" @click="scrollToTop()"><svg xmlns="http://www.w3.org/2000/svg"
-          xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000" height="20px" width="20px" version="1.1"
-          id="Layer_1" viewBox="0 0 511.735 511.735" xml:space="preserve">
+    <div
+      class="scroll-to-top fixed bottom-[20px] right-[20px] w-[40px] h-[40px] bg-white rounded-[50%] !opacity-[1] cursor-pointer"
+      v-show="isVisible">
+      <button class="scroll-to-top-btn !border-none !bg-[#808080] !h-full !w-full !cursor-pointer !rounded-[50%]"
+        @click="scrollToTop()"><svg class="absolute top-[10px] left-[10px]" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+          fill="#000000" height="20px" width="20px" version="1.1" id="Layer_1" viewBox="0 0 511.735 511.735"
+          xml:space="preserve">
           <g>
             <g>
               <path
